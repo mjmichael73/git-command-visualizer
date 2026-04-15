@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Command Visualizer - Understand Git Better</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌳 Git Command Visualizer</h1>
+            <p class="subtitle">Understand what Git commands actually do - with visual explanations</p>
+        </header>
+
+        <!-- Command Input Section -->
+        <div class="command-section">
+            <div class="command-header">
+                <h2>Enter Git Command</h2>
+                <div class="difficulty-filter">
+                    <label>
+                        <input type="checkbox" id="filterBasic" checked> Basic
+                    </label>
+                    <label>
+                        <input type="checkbox" id="filterIntermediate" checked> Intermediate
+                    </label>
+                    <label>
+                        <input type="checkbox" id="filterAdvanced" checked> Advanced
+                    </label>
+                </div>
+            </div>
+
+            <div class="command-input-container">
+                <div class="terminal-prompt">$</div>
+                <input 
+                    type="text" 
+                    id="commandInput" 
+                    class="command-input"
+                    placeholder="git rebase -i HEAD~3"
+                    autocomplete="off"
+                >
+                <button id="explainBtn" class="btn btn-primary">
+                    Explain
+                </button>
+            </div>
+
+            <div class="command-suggestions" id="suggestions"></div>
+        </div>
+
+        <!-- Result Section -->
+        <div id="resultSection" class="result-section" style="display: none;">
+            <!-- Command Overview -->
+            <div class="overview-card">
+                <div class="card-header">
+                    <h3>Command Overview</h3>
+                    <div class="difficulty-badge" id="difficultyBadge"></div>
+                </div>
+                <div class="command-display">
+                    <code id="parsedCommand"></code>
+                </div>
+                <div class="quick-summary" id="quickSummary"></div>
+            </div>
+
+            <!-- Visual Representation -->
+            <div class="visual-card">
+                <div class="card-header">
+                    <h3>📊 Visual Representation</h3>
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="before">Before</button>
+                        <button class="view-btn" data-view="after">After</button>
+                        <button class="view-btn" data-view="both">Both</button>
+                    </div>
+                </div>
+                <div id="visualContainer" class="visual-container">
+                    <div id="beforeGraph" class="graph-panel"></div>
+                    <div id="afterGraph" class="graph-panel"></div>
+                </div>
+            </div>
+
+            <!-- Detailed Explanation -->
+            <div class="explanation-card">
+                <div class="card-header">
+                    <h3>📝 Step-by-Step Explanation</h3>
+                </div>
+                <div id="stepsContainer" class="steps-container"></div>
+            </div>
+
+            <!-- Flags & Options -->
+            <div class="flags-card" id="flagsCard" style="display: none;">
+                <div class="card-header">
+                    <h3>🚩 Flags & Options Explained</h3>
+                </div>
+                <div id="flagsContainer" class="flags-container"></div>
+            </div>
+
+            <!-- Common Mistakes -->
+            <div class="mistakes-card" id="mistakesCard" style="display: none;">
+                <div class="card-header">
+                    <h3>⚠️ Common Mistakes & Warnings</h3>
+                </div>
+                <div id="mistakesContainer" class="mistakes-container"></div>
+            </div>
+
+            <!-- Related Commands -->
+            <div class="related-card">
+                <div class="card-header">
+                    <h3>🔗 Related Commands</h3>
+                </div>
+                <div id="relatedContainer" class="related-container"></div>
+            </div>
+
+            <!-- Try It Yourself -->
+            <div class="practice-card">
+                <div class="card-header">
+                    <h3>💻 Interactive Example</h3>
+                </div>
+                <div class="practice-terminal">
+                    <div class="terminal-header">
+                        <span class="terminal-title">Terminal</span>
+                    </div>
+                    <div id="terminalOutput" class="terminal-output"></div>
+                    <div class="terminal-input-line">
+                        <span class="terminal-prompt">$</span>
+                        <input 
+                            type="text" 
+                            id="practiceInput" 
+                            class="terminal-input"
+                            placeholder="Try the command..."
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Reference -->
+        <div class="quick-reference">
+            <h2>📚 Quick Reference</h2>
+            
+            <div class="reference-tabs">
+                <button class="ref-tab active" data-category="basic">Basic Commands</button>
+                <button class="ref-tab" data-category="branching">Branching</button>
+                <button class="ref-tab" data-category="merging">Merging & Rebasing</button>
+                <button class="ref-tab" data-category="undoing">Undoing Changes</button>
+                <button class="ref-tab" data-category="remote">Remote</button>
+                <button class="ref-tab" data-category="advanced">Advanced</button>
+            </div>
+
+            <div id="referenceContent" class="reference-content">
+                <!-- Content will be dynamically inserted -->
+            </div>
+        </div>
+
+        <!-- Cheat Sheet -->
+        <div class="cheatsheet-section">
+            <h2>🎯 Git Scenarios</h2>
+            <div class="scenarios-grid">
+                <div class="scenario-card" data-scenario="undo-commit">
+                    <h4>I want to undo my last commit</h4>
+                    <p>Keep changes in working directory</p>
+                    <code>git reset --soft HEAD~1</code>
+                </div>
+                <div class="scenario-card" data-scenario="discard-changes">
+                    <h4>I want to discard all local changes</h4>
+                    <p>Reset to last commit</p>
+                    <code>git reset --hard HEAD</code>
+                </div>
+                <div class="scenario-card" data-scenario="rename-branch">
+                    <h4>I want to rename a branch</h4>
+                    <p>Change branch name</p>
+                    <code>git branch -m old-name new-name</code>
+                </div>
+                <div class="scenario-card" data-scenario="merge-conflicts">
+                    <h4>I have merge conflicts</h4>
+                    <p>Resolve conflicts step by step</p>
+                    <code>git status → edit files → git add → git commit</code>
+                </div>
+                <div class="scenario-card" data-scenario="stash-changes">
+                    <h4>I need to switch branches but have uncommitted work</h4>
+                    <p>Temporarily save changes</p>
+                    <code>git stash</code>
+                </div>
+                <div class="scenario-card" data-scenario="cherry-pick">
+                    <h4>I want to apply a specific commit from another branch</h4>
+                    <p>Copy commit to current branch</p>
+                    <code>git cherry-pick &lt;commit-hash&gt;</code>
+                </div>
+                <div class="scenario-card" data-scenario="amend-commit">
+                    <h4>I forgot to add a file to my last commit</h4>
+                    <p>Modify the last commit</p>
+                    <code>git add file && git commit --amend</code>
+                </div>
+                <div class="scenario-card" data-scenario="view-history">
+                    <h4>I want to see commit history visually</h4>
+                    <p>Pretty log with graph</p>
+                    <code>git log --graph --oneline --all</code>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Built with ❤️ for Git learners • <a href="https://github.com/yourusername/git-visualizer" target="_blank">View on GitHub</a></p>
+            <p class="footer-note">
+                Visualizations are simplified representations. Always test commands in a safe environment.
+            </p>
+        </footer>
+    </div>
+
+    <script src="js/commands.js"></script>
+    <script src="js/parser.js"></script>
+    <script src="js/visualizer.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
